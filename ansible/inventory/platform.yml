@@ -21,6 +21,8 @@ all:
     platform_builder_namespace: "{{ platform_prefix }}-builder"
     platform_jumpstarter_namespace: "{{ platform_prefix }}-jumpstarter"
 
+    # gitops namespace
+    gitops_namespace: "openshift-gitops"
     #
     # misc configuration
     #

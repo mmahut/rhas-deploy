@@ -24,11 +24,3 @@
     - r_namespace.resources[0].status.phase is defined
     - r_namespace.resources[0].status.phase == "Active"
 
-- name: devspaces config
-  k8s:
-    definition: "{{ lookup('template', item ) | from_yaml }}"
-    state: present
-    apply: yes
-    kubeconfig: "{{ local_kubeconfig_file }}"
-  loop:
-    - configmap-devspaces.yml.j2

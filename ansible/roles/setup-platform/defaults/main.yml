@@ -10,13 +10,9 @@ platform_user_group: "platform-users"
 jumpstarter_admin_group: "jumpstarter-admins"
 jumpstarter_user_group: "jumpstarter-users"
 
-# gitops namespace
-gitops_namespace: "openshift-gitops" # namespace of the cluster gitops instance
-
 # gitops apps
 builder_app_name: "auto-builder"
 jumpstarter_app_name: "auto-jumpstarter"
-devspaces_app_name: "auto-devspaces"
 
 # platform overrides
 jumpstarter_image: "quay.io/jumpstarter-dev/jumpstarter-controller:0.8.1"
