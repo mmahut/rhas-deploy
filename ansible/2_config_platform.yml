@@ -11,6 +11,14 @@
       include_role:
         name: roles/gather-cluster-facts
 
-    - name: config the core platform components e.g. devspaces, devhub, etc.
+    - name: config the core RHAS components
       include_role:
         name: roles/setup-platform
+
+    - name: config the CDE components
+      include_role:
+        name: roles/setup-cde
+
+    - name: show web console url
+      debug:
+        msg: "Access the web-console: https://console-openshift-console.apps.{{ cluster_name }}.{{ cluster_sub_domain }}"
