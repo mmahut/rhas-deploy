@@ -1,10 +1,12 @@
+# potential secrets
 **/bin/**
-**/secrets/**
-**/inventory/**
+ansible/inventory/secrets/**
 **/users.htpasswd
 openshift-install
-**/env.sh
 **/.env
+**/.cluster
+
+# misc local files
 tmp/**
 hack.*
 **hack**.yml

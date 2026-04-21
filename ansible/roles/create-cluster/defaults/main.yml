@@ -59,7 +59,7 @@ installer_binary: "openshift-install"
 remove_installer_binary: true
 
 # directory where the openshift-install binary will be stored
-openshift_install_dir: "bin" 
+openshift_install_dir: "bin"
 
 # url where the openshift-install binary will be downloaded from
 openshift_clients_url: "https://mirror.openshift.com/pub/openshift-v4"

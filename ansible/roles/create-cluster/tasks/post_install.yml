@@ -20,7 +20,8 @@
     --overwrite=true \
     --kubeconfig="$HOME/.kube/{{ cluster_fqn }}"
   with_items:
-    - "{{ found_worker_nodes.resources | map(attribute='metadata.name') | list }}"
+    - "{{ found_worker_nodes.resources | map(attribute='metadata.name') | list
+      }}"
 
 - name: find ARM worker nodes
   k8s_info:
@@ -40,7 +41,8 @@
     --overwrite=true \
     --kubeconfig="$HOME/.kube/{{ cluster_fqn }}"
   with_items:
-    - "{{ found_arm_worker_nodes.resources | map(attribute='metadata.name') | list }}"
+    - "{{ found_arm_worker_nodes.resources | map(attribute='metadata.name') |
+      list }}"
 
 # NOTE: this entire setup only makes sense if the control plane nodes are ARM ...
 
@@ -53,27 +55,28 @@
         kind: Node
         label_selectors:
           - node-role.kubernetes.io/master
-          - kubernetes.io/arch=arm64 
+          - kubernetes.io/arch=arm64
         kubeconfig: "{{ local_kubeconfig_file }}"
       register: found_control_plane_nodes
-      
+
     - name: label control plane nodes (infra)
       shell: |
         oc label node {{ item }} {{ platform_prefix }}.node-role/infra='true' \
         --overwrite=true \
         --kubeconfig="$HOME/.kube/{{ cluster_fqn }}"
       with_items:
-        - "{{ found_control_plane_nodes.resources | map(attribute='metadata.name') | list }}"
+        - "{{ found_control_plane_nodes.resources |
+          map(attribute='metadata.name') | list }}"
 
     - name: label control plane nodes (builder)
-      when: cluster_topology == 'compact' 
+      when: cluster_topology == 'compact'
       shell: |
         oc label node {{ item }} {{ platform_prefix }}.node-role/builder='true' \
         --overwrite=true \
         --kubeconfig="$HOME/.kube/{{ cluster_fqn }}"
       with_items:
-        - "{{ found_control_plane_nodes.resources | map(attribute='metadata.name') | list }}"
-
+        - "{{ found_control_plane_nodes.resources |
+          map(attribute='metadata.name') | list }}"
 
 # remove cluster specific assets from the local machine
 - name: remove cluster specific assets

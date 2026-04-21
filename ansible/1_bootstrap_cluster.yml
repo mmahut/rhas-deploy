@@ -26,22 +26,10 @@
     - name: configure cluster authentication
       include_role:
         name: roles/setup-auth
-
-    - name: show web console url
-      debug:
-        msg: "Access the web-console: https://console-openshift-console.apps.{{ cluster_name }}.{{ cluster_sub_domain }}"
         
     - name: prepare the cluster for the deployment of the devops services
       include_role:
         name: roles/setup-gitops
-
-    - name: config the metal nodes and virtualization (optional)
-      include_role:
-        name: roles/setup-metal
-
-    - name: config the core platform components e.g. devspaces, devhub, etc.
-      include_role:
-        name: roles/setup-platform
         
     - name: show web console url
       debug:

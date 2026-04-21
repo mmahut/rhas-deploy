@@ -1,0 +1,12 @@
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: automotive-dev-operator
+  namespace: auto-builder
+spec:
+  channel: alpha
+  installPlanApproval: Automatic
+  name: automotive-dev-operator
+  source: community-operators
+  sourceNamespace: openshift-marketplace
+  startingCSV: automotive-dev-operator.v0.1.0
