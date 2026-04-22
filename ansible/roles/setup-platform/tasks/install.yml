@@ -38,10 +38,8 @@
   when: platform_deploy_builder | bool == true
   import_tasks: setup_builder.yml
 
-# enable the developer perspective, restrict admin perspective to cluster admins
-# FIXME, BUG: this does not work, the admin perspective is not restricted to cluster admins
-- name: configure console perspectives (enable dev, restrict admin to cluster
-    admins))
+# enable the developer perspective
+- name: configure dev console perspectives
   shell: |
     oc patch console.operator.openshift.io/cluster --type='merge' \
     -p '{"spec":{"customization":{"perspectives":[
@@ -50,4 +48,10 @@
         {"group":"rbac.authorization.k8s.io","resource":"clusterroles","verb":"list"}
       ]}}}
     ]}}}' \
+    --kubeconfig="$HOME/.kube/{{ cluster_fqn }}"
+
+- name: enable pipelines, gitops plugins
+  shell: |
+    oc patch console.operator.openshift.io/cluster --type='merge' \
+    -p '{"spec":{"plugins":["gitops-plugin","pipelines-console-plugin"]}}' \
     --kubeconfig="$HOME/.kube/{{ cluster_fqn }}"
