@@ -1,0 +1,12 @@
+# Implement your install deployment tasks here
+# -------------------------------------------------
+
+# add the arm worker nodes to the cluster 
+- name: setup ARM worker nodes
+  when: setup_arm_worker_nodes | bool == true
+  import_tasks: setup_arm.yml
+
+# add the bare-metal worker node to the cluster (currently aws only)
+- name: setup bare-metal worker nodes
+  when: setup_baremetal_worker_node | bool == true
+  import_tasks: setup_metal.yml
