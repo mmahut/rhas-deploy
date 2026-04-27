@@ -16,3 +16,6 @@ jumpstarter_app_name: "auto-jumpstarter"
 
 # platform overrides
 jumpstarter_image: "quay.io/jumpstarter-dev/jumpstarter-controller:0.8.1"
+
+# keycloak
+keycloak_namespace: "keycloak"
