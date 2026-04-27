@@ -60,7 +60,43 @@ spec:
         fullScopeAllowed: true
         protocol: openid-connect
         consentRequired: false
-        
+        protocolMappers:
+          - name: "jumpstarter-audience"
+            protocol: "openid-connect"
+            protocolMapper: "oidc-audience-mapper"
+            consentRequired: false
+            config:
+              included.client.audience: "jumpstarter-cli"
+              id.token.claim: "false"
+              access.token.claim: "true"
+              introspection.token.claim: "true"
+
+      - name: caib-cli
+        clientId: caib-cli
+        enabled: true
+        standardFlowEnabled: true
+        directAccessGrantsEnabled: true
+        redirectUris:
+          - "http://localhost:*/callback"
+          - "http://127.0.0.1:*/callback"
+        webOrigins:
+          - "+"
+        bearerOnly: false
+        publicClient: true
+        fullScopeAllowed: true
+        protocol: openid-connect
+        consentRequired: false
+        protocolMappers:
+          - name: "caib-audience"
+            protocol: "openid-connect"
+            protocolMapper: "oidc-audience-mapper"
+            consentRequired: false
+            config:
+              included.client.audience: "caib-cli"
+              id.token.claim: "false"
+              access.token.claim: "true"
+              introspection.token.claim: "true"
+
     users:
       - username: developer
         email: developer@example.com
@@ -651,7 +687,6 @@ spec:
     
     defaultGroups:
       - "/platform-users"
-      - "/jumpstarter-users"
 
     defaultRole:
       name: default-roles-openshift

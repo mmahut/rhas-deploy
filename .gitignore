@@ -7,7 +7,7 @@ openshift-install
 **/.cluster
 
 # misc local files
-tmp/**
+hack/**
 hack.*
 **hack**.yml
 cheatsheet.md

@@ -15,6 +15,19 @@ spec:
       tokenLifetime: 43800h
     k8s:
       enabled: true
+    jwt:
+    - issuer:
+        url: https://keycloak-{{ keycloak_namespace }}.apps.{{ cluster_base_domain }}/realms/openshift
+        audiences:
+        - jumpstarter-cli
+        audienceMatchPolicy: MatchAny
+      claimMappings:
+        username:
+          claim: "preferred_username"
+          prefix: "keycloak:"
+        groups:
+          claim: "groups"
+          prefix: ""
   certManager:
     enabled: true
     server:
@@ -22,11 +35,6 @@ spec:
         name: "letsencrypt-prod"
         group: cert-manager.io
         kind: ClusterIssuer
-      selfSigned:
-        caDuration: 87600h
-        certDuration: 8760h
-        enabled: true
-        renewBefore: 360h
   controller:
     exporterOptions:
       offlineTimeout: 180s
@@ -38,7 +46,7 @@ spec:
         timeout: 180s
     image: '{{ jumpstarter_image }}'
     imagePullPolicy: IfNotPresent
-    replicas: 2
+    replicas: 1
   routers:
     grpc:
       keepalive:
@@ -48,5 +56,5 @@ spec:
         timeout: 180s
     image: '{{ jumpstarter_image }}'
     imagePullPolicy: IfNotPresent
-    replicas: 3
+    replicas: 1
   baseDomain: "{{ platform_jumpstarter_namespace }}.apps.{{ cluster_base_domain }}"

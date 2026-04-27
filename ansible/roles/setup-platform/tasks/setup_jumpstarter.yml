@@ -31,7 +31,7 @@
   pause:
     seconds: 120
 
-- name: create jumpstarter controller app
+- name: create jumpstarter controller
   k8s:
     definition: "{{ lookup('template', item ) | from_yaml }}"
     state: present

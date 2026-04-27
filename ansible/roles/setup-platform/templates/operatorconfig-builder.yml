@@ -1,0 +1,39 @@
+apiVersion: automotive.sdv.cloud.redhat.com/v1alpha1
+kind: OperatorConfig
+metadata:
+  name: auto-builder
+  labels:
+    app.kubernetes.io/name: automotive-dev-operator
+  namespace: "{{ platform_builder_namespace }}"
+spec:
+  buildAPI:
+    authentication:
+      clientId: "caib-cli"
+      internal:
+        prefix: "internal:"
+      jwt:
+      - issuer:
+          url: https://keycloak-{{ keycloak_namespace }}.apps.{{ cluster_base_domain }}/realms/openshift
+          audiences:
+          - caib-cli
+          audienceMatchPolicy: MatchAny
+        claimMappings:
+          username:
+            claim: "preferred_username"
+            prefix: "keycloak:"
+          groups:
+            claim: "groups"
+            prefix: ""
+  containerBuilds:
+    uploadTimeoutMinutes: 10
+  jumpstarter:
+    image: '{{ jumpstarter_image }}'
+    namespace: "{{ platform_jumpstarter_namespace }}"
+  osBuilds:
+    enabled: true
+    pvcSize: 8Gi
+    nodeSelector:
+      auto.node-role/builder: "true"
+  workspaces:
+    nodeSelector:
+      auto.node-role/builder: "true"
