@@ -4,17 +4,6 @@
 
 RHAS provides Infrastructure as Code (IaC) for deploying the complete [Red Hat Automotive Suite](https://github.com/rhadp) — a cloud-native development environment purpose-built for automotive software development.
 
-## What You Get
-
-- **OpenShift Cluster** – Multi-cloud deployment (AWS, Azure, GCP) with hybrid ARM/x86 support
-- **OpenShift Dev Spaces** – Browser-based IDEs with pre-configured automotive toolchains
-- **CI/CD Pipeline** – Automated build system for automotive images (AutoSD/RHIVOS)
-- **Hardware-in-the-Loop Testing** – Jumpstarter integration for real device testing
-- **GitOps Ready** – ArgoCD pre-configured for declarative deployments
-- **SSO & RBAC** – Keycloak-based authentication out of the box
-
-**Deploy in ~60 minutes** with a single command.
-
 ## Getting started
 
 ### Prerequisites
@@ -44,9 +33,6 @@ source venv/bin/activate  # macOS/Linux
 # Install dependencies
 pip install -r requirements.txt
 
-# Install Azure collection (if deploying to Azure)
-ansible-galaxy collection install azure.azcollection --force
-pip install -r ~/.ansible/collections/ansible_collections/azure/azcollection/requirements.txt
 ```
 
 #### Obtain a Red Hat OpenShift pull-secret
@@ -55,54 +41,30 @@ pip install -r ~/.ansible/collections/ansible_collections/azure/azcollection/req
 2. Log in with your Red Hat account
 3. Select the OpenShift [cluster type](https://console.redhat.com/openshift/create)
 4. Download the pull secret (JSON file)
-5. Save to `ansible/inventory/pull-secret.txt`
+5. Save to `ansible/inventory/secrets/pull-secret.txt`
 
 ### Deployment
 
 #### Configure your deployment
 
 ```bash
-cp ansible/inventory/main.yml.example ansible/inventory/main.yml
+cp ansible/inventory/secrets/.env.example ansible/inventory/secrets/.env
 ```
 
-Edit `inventory/main.yml` to configure the deployment options.
+Edit `.env` to configure the deployment options.
 
 #### Run the full end-to-end deployment
 
 ```bash
-source venv/bin/activate
-cd ansible
-
-ansible-playbook -i inventory/ 1_bootstrap_cluster.yml
+./1_install.sh
 ```
 
 **Expected Duration:** 60-90 minutes
 
-Once complete, access your platform:
-- **OpenShift Console**: `https://console-openshift-console.apps.<cluster_name>.<domain>`
-- **Dev Spaces**: Pre-configured workspaces for automotive development
-- **ArgoCD**: Manage your GitOps deployments
-
-
-## Managing Your Cluster
-
-### Start/Stop
-
-```bash
-cd ansible
-
-# Stop cluster (preserves state, reduces cloud costs)
-ansible-playbook -i inventory/ stop.yml
-
-# Start cluster
-ansible-playbook -i inventory/ start.yml
-```
-
 ### Destroy
 
 ```bash
-cd ansible
-ansible-playbook -i inventory/ 9_destroy_cluster.yml
+./9_destroy.sh
 ```
 
 ## Contributing
