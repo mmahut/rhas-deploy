@@ -2,9 +2,9 @@
 
 > **One-command deployment of a complete automotive development platform on OpenShift**
 
-RHAS deploys the [Red Hat Automotive Suite](https://github.com/rhadp) — a cloud-native development environment for automotive software — onto a fresh OpenShift cluster using Ansible and GitOps (ArgoCD).
+RHAS deploys the [Red Hat Automotive Suite](https://github.com/rhadp) — a cloud-native development environment for automotive software — onto a fresh OpenShift cluster using Ansible and GitOps.
 
-**What gets deployed:** OpenShift cluster, SSO (Red Hat Build for Keycloak), TLS (cert-manager + Let's Encrypt), OpenShift Pipelines (CI/CD)), OpenShift GitOps, Red Hat Dev Spaces (browser IDE), Jumpstarter (hardware testing), and the Builder operator (OS image builds).
+**What gets deployed:** Red Hat OpenShift, SSO (Red Hat Build for Keycloak), TLS (cert-manager + Let's Encrypt), OpenShift Pipelines (CI/CD), OpenShift GitOps, Red Hat Dev Spaces (CDE), Jumpstarter (HIL testing), and the RHAS Builder operator (RHIVOS image builds).
 
 ## Quick Start
 
@@ -59,8 +59,6 @@ Takes **60-90 minutes**. The script provisions the cluster, configures auth, TLS
 
 After deployment, your consoles are at:
 - **OpenShift:** `https://console-openshift-console.apps.<cluster>.<domain>`
-- **Keycloak:** `https://keycloak-keycloak.apps.<cluster>.<domain>`
-- **ArgoCD:** `https://openshift-gitops-server-openshift-gitops.apps.<cluster>.<domain>`
 
 Kubeconfig is saved to `~/.openshift/<cluster>/auth/kubeconfig`.
 
@@ -85,12 +83,6 @@ Supported topologies: `default` (dedicated workers) or `compact` (control plane 
 ## Contributing
 
 Contributions welcome! Fork the repository and submit a pull request. Check the [Issues](https://github.com/rhadp/rhas-deploy/issues) and the [project board](https://github.com/orgs/rhadp/projects/1) for planned work.
-
-### Related Repositories
-
-- [rhadp/containers](https://github.com/rhadp/containers) - Container images for the platform
-- [jumpstarter-dev/jumpstarter](https://github.com/jumpstarter-dev/jumpstarter) - Automated testing on real and virtual hardware
-- [AutoSD](https://sigs.centos.org/automotive/index.html) - Upstream preview of Red Hat In-Vehicle Operating System (RHIVOS)
 
 ## Disclaimer
 
