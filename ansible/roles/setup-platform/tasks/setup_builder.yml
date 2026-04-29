@@ -27,6 +27,10 @@
     - r_application.resources[0].status.sync.status is defined
     - r_application.resources[0].status.sync.status == 'Synced'
 
+- name: pause to allow the operator to settle
+  pause:
+    seconds: 120
+    
 - name: create builder operator config
   k8s:
     definition: "{{ lookup('template', item ) | from_yaml }}"
