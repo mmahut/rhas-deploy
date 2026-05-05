@@ -10,9 +10,9 @@ all:
     # platform configuration
     #
 
-    platform_deploy_devspaces: true # deploy dev spaces
-    platform_deploy_jumpstarter: true # deploy the jumpstarter operator
-    platform_deploy_builder: false # deploy the builder operator
+    platform_deploy_devspaces: "{{ lookup('env', 'PLATFORM_DEPLOY_DEVSPACES') | default('true', true) }}" # deploy dev spaces
+    platform_deploy_jumpstarter: "{{ lookup('env', 'PLATFORM_DEPLOY_JUMPSTARTER') | default('true', true) }}" # deploy the jumpstarter operator
+    platform_deploy_builder: "{{ lookup('env', 'PLATFORM_DEPLOY_BUILDER') | default('true', true) }}" # deploy the builder operator
 
     # 
     # platform overrides
