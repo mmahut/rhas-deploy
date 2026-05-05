@@ -14,3 +14,7 @@
     - name: config the additional worker nodes and virtualization
       include_role:
         name: roles/setup-worker-nodes
+
+    - name: show web console url
+      debug:
+        msg: "Access the web-console: https://console-openshift-console.apps.{{ cluster_name }}.{{ cluster_sub_domain }}"

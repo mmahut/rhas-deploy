@@ -20,6 +20,8 @@ spec:
         url: https://keycloak-{{ keycloak_namespace }}.apps.{{ cluster_base_domain }}/realms/openshift
         audiences:
         - jumpstarter-cli
+        certificateAuthority: |
+          {{ ingress_ca_certificate | indent(10) }}
         audienceMatchPolicy: MatchAny
       claimMappings:
         username:

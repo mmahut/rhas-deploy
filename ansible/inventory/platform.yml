@@ -12,7 +12,7 @@ all:
 
     platform_deploy_devspaces: true # deploy dev spaces
     platform_deploy_jumpstarter: true # deploy the jumpstarter operator
-    platform_deploy_builder: true # deploy the builder operator
+    platform_deploy_builder: false # deploy the builder operator
 
     # 
     # platform overrides

@@ -31,6 +31,20 @@
   pause:
     seconds: 120
 
+- name: extract the ingress ca certificate
+  #shell: |
+  #  oc get secret -n openshift-ingress-operator router-ca -o jsonpath='{.data.tls\.crt}' \
+  #  --kubeconfig="$HOME/.kube/{{ cluster_fqn }}"
+  shell: |
+    openssl s_client -connect keycloak-{{ keycloak_namespace }}.apps.{{ cluster_base_domain }}:443 -showcerts </dev/null 2>/dev/null | awk '/BEGIN CERTIFICATE/,/END CERTIFICATE/{print}'
+  register: output
+
+- name: set fact ingress ca certificate
+  set_fact:
+    ingress_ca_certificate: "{{ output.stdout }}"
+  when:
+    - output is succeeded
+
 - name: create jumpstarter controller
   k8s:
     definition: "{{ lookup('template', item ) | from_yaml }}"

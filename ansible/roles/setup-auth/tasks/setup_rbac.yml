@@ -1,8 +1,6 @@
 
 # create a custom 'platform developer' role
 
-#- name: create the platform developer role
-
 # prepare the default admin user and groups
 
 - name: create the default groups
