@@ -162,6 +162,12 @@ spec:
               done
               echo "$ENDPOINT" > /shared/endpoint
 
+              # Integrated registry auth for fls (OCI pulls): same SA token the
+              # pod uses for the API; requires RoleBinding system:image-puller in
+              # each namespace that hosts the image (see registry-image-puller.yaml).
+              export OCI_USERNAME="system:serviceaccount:${NAMESPACE}:qemu-exporter"
+              export OCI_PASSWORD="$(cat /var/run/secrets/kubernetes.io/serviceaccount/token)"
+
               cat <<EOF > qemu.yaml
               apiVersion: jumpstarter.dev/v1alpha1
               kind: ExporterConfig
