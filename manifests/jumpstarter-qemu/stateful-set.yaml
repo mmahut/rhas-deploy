@@ -1,11 +1,11 @@
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: qemu-exporter
+  name: qemu-exporter-old
 spec:
   serviceName: qemu-exporter
   podManagementPolicy: Parallel
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       exporter-mock: qemu
@@ -87,7 +87,7 @@ spec:
               fi
 
       containers:
-        - name: jumpstarter-exporter
+        - name: jumpstarter-exporter-old
           image: ghcr.io/rhadp/runtime:latest
           imagePullPolicy: Always
           resources:
