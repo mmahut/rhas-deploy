@@ -37,9 +37,9 @@ spec:
     nodeSelector:
       auto.node-role/builder: "true"
     tolerations:
-      - key: "architecture"
+      - key: "architecture" # TODO the correct key ?
         operator: "Equal"
-        value: "arm"
+        value: "arm" # TODO the correct value, arm64 ?
         effect: "NoSchedule"
 
     containerRunConfiguration:

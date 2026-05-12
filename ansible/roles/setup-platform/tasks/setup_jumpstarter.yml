@@ -53,3 +53,31 @@
     kubeconfig: "{{ local_kubeconfig_file }}"
   loop:
     - jumpstarter-jumpstarter.yml.j2
+
+# TODO: wait until the login route is ready
+- name: wait for the login route to be ready
+  k8s_info:
+    api_version: route.openshift.io/v1
+    kind: Route
+    name: login-route
+    namespace: "{{ platform_jumpstarter_namespace }}"
+    kubeconfig: "{{ local_kubeconfig_file }}"
+  register: r_route
+  retries: 180
+  delay: 10
+  until: r_route.resources | length > 0
+
+- name: annotate login route for cert-manager
+  k8s:
+    definition:
+      apiVersion: route.openshift.io/v1
+      kind: Route
+      metadata:
+        name: login-route
+        namespace: "{{ platform_jumpstarter_namespace }}"
+        annotations:
+          cert-manager.io/issuer-name: letsencrypt-prod
+          cert-manager.io/issuer-kind: ClusterIssuer
+    state: present
+    merge_type: merge
+    kubeconfig: "{{ local_kubeconfig_file }}"
