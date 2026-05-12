@@ -80,6 +80,9 @@ spec:
     imagePullPolicy: Always # IfNotPresent
     deploymentStrategy: Recreate
 
+    persistUserHome:
+      enabled: true
+      
     storage:
       pvcStrategy: per-user
       perUserStrategyPvcConfig:
