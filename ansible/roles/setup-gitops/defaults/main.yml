@@ -3,7 +3,7 @@
 
 # pipelines operator
 pipelines_subscription_channel: "latest"
-pipelines_subscription_starting_csv: "openshift-pipelines-operator-rh.v1.21.1"
+pipelines_subscription_starting_csv: "openshift-pipelines-operator-rh.v1.22.2"
 
 # gitops operator
 gitops_subscription_channel: "latest"
