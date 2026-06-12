@@ -9,5 +9,6 @@ echo "INVENTORY_ARCH: $INVENTORY_ARCH"
 
 cd ansible && \
     ansible-playbook -i "inventory/main.yml" -i "inventory/platform.yml" -i "inventory/${INVENTORY_ARCH}" 1_bootstrap_cluster.yml && \
-    ansible-playbook -i "inventory/main.yml" -i "inventory/platform.yml" -i "inventory/${INVENTORY_ARCH}" 2_config_infra.yml && \
-    ansible-playbook -i "inventory/main.yml" -i "inventory/platform.yml" -i "inventory/${INVENTORY_ARCH}" 3_config_platform.yml
+    ansible-playbook -i "inventory/main.yml" -i "inventory/platform.yml" -i "inventory/${INVENTORY_ARCH}" 2_config_cluster.yml && \
+    ansible-playbook -i "inventory/main.yml" -i "inventory/platform.yml" -i "inventory/${INVENTORY_ARCH}" 3_config_infra.yml && \
+    ansible-playbook -i "inventory/main.yml" -i "inventory/platform.yml" -i "inventory/${INVENTORY_ARCH}" 4_config_platform.yml

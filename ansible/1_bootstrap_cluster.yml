@@ -27,10 +27,6 @@
       include_role:
         name: roles/setup-auth
         
-    - name: prepare the cluster for the deployment of the devops services
-      include_role:
-        name: roles/setup-gitops
-        
     - name: show web console url
       debug:
         msg: "Access the web-console: https://console-openshift-console.apps.{{ cluster_name }}.{{ cluster_sub_domain }}"
