@@ -1,4 +1,4 @@
-- name: bootstrap the openshift cluster
+- name: config the gitops services
   hosts: localhost
   vars:
     # set the following to control the install/uninstall process
