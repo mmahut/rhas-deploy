@@ -47,7 +47,7 @@ spec:
         procMount: Unmasked
         capabilities:
           add:
-            - SETGID
+            #- SETGID
             - SETUID
         allowPrivilegeEscalation: true
       openShiftSecurityContextConstraint: container-run
@@ -59,16 +59,6 @@ spec:
       requests:
         cpu: "500m"
         memory: 1Gi
-
-#    defaultComponents:
-#      - name: tools
-#        container:
-#          sourceMapping: /projects
-#          image: "ghcr.io/rhadp/builder:latest"
-#          memoryLimit: 4Gi
-#          cpuLimit: 2000m
-#          memoryRequest: 1Gi
-#          cpuRequest: 500m
 
     ignoredUnrecoverableEvents:
       - FailedScheduling
