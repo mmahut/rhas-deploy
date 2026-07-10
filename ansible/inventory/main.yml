@@ -54,4 +54,4 @@ all:
 
     # default anonymous users
     default_nobody_user: "{{ lookup('env', 'DEFAULT_NOBODY_USER') | default('nobody', true) }}"
-    default_nobody_password: "{{ lookup('env', 'DEFAULT_NOBODY_PASSWORD') | default('noone', true) }}"
+    default_nobody_password: "{{ lookup('env', 'DEFAULT_NOBODY_PASSWORD') | default('anonymous', true) }}"

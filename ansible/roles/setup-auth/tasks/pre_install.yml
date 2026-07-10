@@ -1,6 +1,20 @@
 # Implement your pre-install deployment tasks here
 # -------------------------------------------------
 
+# reject weak user passwords before deploying anything
+- name: validate user password complexity
+  assert:
+    that:
+      - item.password | length >= 8
+      - item.password != item.user
+    fail_msg: "password for user '{{ item.user }}' is too weak: it must be at least 8 characters and different from the username"
+    quiet: true
+  loop:
+    - { user: "{{ default_admin_user }}", password: "{{ default_admin_password }}" }
+    - { user: "{{ default_nobody_user }}", password: "{{ default_nobody_password }}" }
+  loop_control:
+    label: "{{ item.user }}"
+
 - name: generate password hash for admin user
   shell: >-
     htpasswd -nb "{{ default_admin_user }}" "{{ default_admin_password }}"|cut -d: -f2
